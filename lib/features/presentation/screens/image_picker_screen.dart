@@ -11,20 +11,33 @@ class ImagePickerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(TextExtension.name, style: const TextStyle(color: Colors.white, fontSize: 16)),
-        backgroundColor: Colors.grey.shade900,
-        centerTitle: true,
-      ),
-      body: BlocBuilder<ImagePickerBloc, ImagePickerState>(
-        builder: (context, state) {
-          return Center(
-            child: state.file == null
-                ? const SelectAnImage(key: ValueKey('noimage'))
-                : ImagePreview(filePath: state.file!.path),
-          );
-        },
-      ),
-    );
+        appBar: AppBar(
+          title: Text(TextExtension.name, style: const TextStyle(color: Colors.white, fontSize: 16)),
+          backgroundColor: Colors.grey.shade900,
+          centerTitle: true,
+        ),
+        body: BlocBuilder<ImagePickerBloc, ImagePickerState>(
+          builder: (context, state) {
+            return Column(
+              children: [
+                if (state.error != null)
+                  Container(
+                    color: Colors.red.shade100,
+                    child: Text(
+                      'Error: ${state.error}',
+                      style: const TextStyle(color: Colors.red),
+                    ),
+                  ),
+                Expanded(
+                  child: Center(
+                    child: state.file == null
+                        ? const SelectAnImage(key: ValueKey('noimage'))
+                        : ImagePreview(filePath: state.file!.path),
+                  ),
+                ),
+              ],
+            );
+          },
+        ));
   }
 }

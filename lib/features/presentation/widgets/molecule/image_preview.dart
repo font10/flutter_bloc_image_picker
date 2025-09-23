@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_bloc_image_picker/core/extensions/context_extension.dart';
@@ -13,8 +12,10 @@ class ImagePreview extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-        key: const ValueKey('image'),
-        onTap: () => context.bottomSheet(child: const SelectSourceImagePicker()),
+      key: const ValueKey('image'),
+      onTap: () => context.bottomSheet(child: const SelectSourceImagePicker()),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 100, minHeight: 100),
         child: Stack(
           children: [
             Image.file(File(filePath)),
@@ -24,12 +25,15 @@ class ImagePreview extends StatelessWidget {
               child: CircleAvatar(
                 backgroundColor: Colors.red.shade100,
                 child: IconButton(
+                  key: const ValueKey('delete_image'),
                   icon: Icon(Icons.delete, color: Colors.red.shade300),
                   onPressed: () => context.read<ImagePickerBloc>().add(const ClearImageEvent()),
                 ),
               ),
             )
           ],
-        ));
+        ),
+      ),
+    );
   }
 }

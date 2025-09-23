@@ -17,11 +17,15 @@ class ImagePickerBloc extends Bloc<ImagePickerEvent, ImagePickerState> {
   }
 
   Future<void> _onCameraCapture(PickImageEvent event, Emitter<ImagePickerState> emit) async {
-    final XFile? image = await _imagePickerService.pickImage(source: event.imageSource);
-    emit(state.copyWith(file: image));
+    try {
+      final XFile? image = await _imagePickerService.pickImage(source: event.imageSource);
+      emit(state.copyWith(file: image, error: null)); // Limpia error solo cuando es exitoso
+    } catch (e) {
+      emit(state.copyWith(error: e.toString()));
+    }
   }
 
   Future<void> _onClearImage(ClearImageEvent event, Emitter<ImagePickerState> emit) async {
-    emit(state.copyWith(file: null));
+    emit(const ImagePickerState());
   }
 }
